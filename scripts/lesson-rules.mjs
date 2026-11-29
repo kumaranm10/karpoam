@@ -139,6 +139,11 @@ export function checkLessons(root) {
             if (!isStr(s.text)) err(f, `story[${i}].text is required`);
           });
         }
+        if (L.widget === 'sums' && P.levels !== undefined) {
+          const lv = P.levels;
+          if (!Array.isArray(lv) || lv.length < 1 || lv.some((l) => ![1, 2, 3, 4].includes(l)) || new Set(lv).size !== lv.length)
+            err(f, 'sums levels must be a list of different levels from 1, 2, 3, 4');
+        }
       }
     }
   }

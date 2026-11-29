@@ -41,7 +41,7 @@ describe('lesson rules', () => {
     const r = checkLessons(repo) as Result;
     expect(r.errors).toEqual([]);
     expect(r.count).toBeGreaterThanOrEqual(3);
-    expect(r.widgets.sort()).toEqual(['groups', 'listen-pick', 'place-value', 'sort']);
+    expect(r.widgets.sort()).toEqual(['groups', 'listen-pick', 'place-value', 'sort', 'sums']);
   });
   it('accepts a correct lesson', () => {
     expect(run({ 'maths/p1/ok.json': good }).errors).toEqual([]);
@@ -102,5 +102,11 @@ describe('lesson rules', () => {
     expect(has(run({ 'english/k2/a.json': lp({ items: it4, story: [{ item: 'a' }] }) }), 'story[0].text')).toBe(true);
     const ta = run({ 'tamil/k2/a.json': { ...lp({ items: it4 }), title: 'அ' } });
     expect(ta.warnings.some((w) => w.includes('no "audio"'))).toBe(true);
+  });
+  it('checks sums settings', () => {
+    const su = (params: unknown) => ({ ...good, widget: 'sums', params });
+    expect(run({ 'maths/p1/ok.json': su({ levels: [1, 2] }) }).errors).toEqual([]);
+    expect(run({ 'maths/p1/ok.json': su({}) }).errors).toEqual([]);
+    for (const levels of [[], [0], [5], [1, 1], 'all']) expect(has(run({ 'maths/p1/a.json': su({ levels }) }), 'sums levels')).toBe(true);
   });
 });

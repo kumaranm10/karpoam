@@ -15,6 +15,7 @@ export const widgets: Record<string, () => Promise<{ default: Mount }>> = {
   'listen-pick': () => import('./listen-pick'),
   'place-value': () => import('./place-value'),
   sort: () => import('./sort'),
+  sums: () => import('./sums'),
 };
 
 export async function mountLesson(root: HTMLElement) {

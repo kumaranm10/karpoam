@@ -1,0 +1,16 @@
+{
+  "title": "Add and take away",
+  "order": 30,
+  "icon": "🪙",
+  "hook": "A money game: add and take away with $1 coins and $10 notes, from 3 + 4 up to 27 + 15.",
+  "realLife": ["$1 coins", "$10 notes", "pocket money"],
+  "widget": "sums",
+  "params": { "levels": [1, 2, 3, 4] },
+  "atHome": [
+    { "thing": "12 coins (real or toy)", "ask": "Put down 7 coins, then 5 more. “Make a group of 10 first. How many now?”" },
+    { "thing": "A $10 note and 13 $1 coins (real or toy)", "ask": "Give 1 note and 3 coins. “Pay me $5.” Let them swap the note for 10 coins first." },
+    { "thing": "Two bus or lift numbers, like 24 and 13", "ask": "“Add the ones first, then the tens. What do you get?”" }
+  ],
+  "tips": ["Say it often: “Ten $1 coins make one $10 note.” That is carrying.", "Stay on a level until 5 stars come easily, then move up."],
+  "status": "ready"
+}
