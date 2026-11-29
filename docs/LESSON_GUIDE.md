@@ -30,6 +30,7 @@ Run `npm run check` after every edit. It tells you exactly what is wrong.
 | `place-value` | Tens and ones (ice-cream stick bundles, $10/$1)                                                         | `target` (21–99, not ending in 0)                                              |
 | `groups`      | Multiplication as equal groups / repeated addition                                                      | `n` (in each group, 2–6), `k` (groups, 2–6)                                    |
 | `listen-pick` | Hear a word or sound, tap the matching picture or letter: letter sounds, Tamil letters, animal sounds   | `items` (≥ 4), optional `choices`, `story`, `intro`, `ask`, `quiz` (see below)  |
+| `sums`        | Add and take away game with $1 coins and $10 notes, 4 levels (1 digit → 2 digits, no carry → carry)      | optional `levels` (any of 1, 2, 3, 4; default all)                              |
 
 ### `sort` params in detail
 
@@ -73,6 +74,18 @@ Run `npm run check` after every edit. It tells you exactly what is wrong.
 - `why` (optional, ≤ 12 words) is shown and read after each quiz answer; add `whyAudio` for Tamil.
 - `story`: 3–5 examples; without it the See step shows the first 3 items. `story[].audio` plays a recorded caption first.
 - For Tamil, write `name`, `why`, `text`, `say`, `ask`, `quiz` in Tamil and add `"audio": "/audio/ta/<lesson>/<id>.mp3"` per item (the gate warns when one is missing).
+
+### `sums` params in detail
+
+```json
+{ "levels": [1, 2, 3, 4] }
+```
+
+- Level 1: one digit, no carrying (3 + 4, 7 − 2). Level 2: one digit with carrying, "make 10" (7 + 5, 13 − 5).
+- Level 3: two digits, no carrying (23 + 14, 38 − 15). Level 4: two digits with carrying (27 + 15, 42 − 15).
+- A $1 coin is one, a $10 note is ten. Carrying = ten coins change for a note; borrowing = a note changes for ten coins.
+- See: one screen per method, only for the lesson's levels. Try: the child picks a level and ➕ / ➖ / both; 5 stars (right first time) finish a level.
+- Check: mixed sums and money stories ("You have $27. Grandma gives you $15."), 3 answers, every answer explained with the worked money picture.
 
 ## Writing checklist (the reviewer will check every line)
 

@@ -1,0 +1,204 @@
+/* Sums: an add and take away game with $10 notes and $1 coins. Every class starts with su-. */
+.su-pic {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.su-pic:empty {
+  display: none;
+}
+.su-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  animation: dropin 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.su-sign {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 34px;
+  color: var(--muted);
+}
+.su-money {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  min-width: 64px;
+  min-height: 52px;
+}
+.su-money.su-before {
+  opacity: 0.75;
+}
+.su-notes,
+.su-coins {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  max-width: 300px;
+}
+.su-five {
+  display: inline-flex;
+  gap: 3px;
+}
+.su-ten {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  padding: 4px;
+  border: 3px dashed var(--accent);
+  border-radius: 12px;
+}
+.su-note,
+.su-coin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-weight: 700;
+  flex: none;
+}
+.su-note {
+  width: 54px;
+  height: 30px;
+  border-radius: 5px;
+  background: var(--note);
+  color: var(--note-ink);
+  font-size: 14px;
+  box-shadow: inset 0 0 0 2px var(--note-ink);
+}
+.su-note::before {
+  content: "$10";
+}
+.su-coin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--one);
+  color: var(--one-ink);
+  font-size: 12px;
+  box-shadow: inset 0 0 0 2px var(--wood-edge);
+}
+.su-coin::before {
+  content: "$1";
+}
+.su-x {
+  opacity: 0.3;
+}
+.su-x::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 50%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bad);
+  transform: rotate(-30deg);
+}
+.su-eq {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(26px, 6vw, 36px);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  min-height: 1.2em;
+}
+.su-eq-big {
+  font-size: clamp(36px, 9vw, 52px);
+}
+.su-why {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(18px, 4vw, 21px);
+}
+.su-why:empty {
+  display: none;
+}
+.su-why p {
+  margin: 0;
+}
+
+/* level and add/take away choosers */
+.su-levels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .su-levels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.su-lvl,
+.su-op {
+  font-family: var(--display);
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+  min-height: 52px;
+}
+.su-lvl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px;
+  min-height: 72px;
+}
+.su-lvl-ex {
+  font-weight: 700;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.su-lvl-n {
+  font-weight: 600;
+  font-size: 15px;
+}
+.su-ops {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.su-op {
+  font-weight: 600;
+  font-size: 18px;
+  padding: 8px 16px;
+}
+.su-lvl:hover,
+.su-op:hover {
+  border-color: var(--accent);
+}
+.su-lvl[aria-pressed="true"],
+.su-op[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.su-stars {
+  display: flex;
+  gap: 6px;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--muted);
+}
+.su-star.on {
+  color: var(--one-text);
+  animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}

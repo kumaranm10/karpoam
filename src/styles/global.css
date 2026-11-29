@@ -34,6 +34,9 @@
   --wood-edge: #b47d33;
   --band: #2554c4;
   --shadow: 0 10px 30px rgba(31, 36, 64, 0.1);
+  /* money (same in light and dark: a red $10 note, a gold $1 coin uses --one) */
+  --note: #b3332a;
+  --note-ink: #ffffff;
   /* home page section bands (design: Gemini proposal on #27) */
   --sec-hero-bg: #fff6e4;
   --sec-subjects-bg: #eaf1ff;
