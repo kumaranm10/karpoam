@@ -21,17 +21,17 @@
     "@fontsource/atkinson-hyperlegible": "5.3.0",
     "@fontsource/fredoka": "5.3.0",
     "@fontsource/noto-sans-tamil": "5.3.0",
-    "astro": "7.4.12"
+    "astro": "7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.0",
     "@biomejs/biome": "2.6.8",
     "@playwright/test": "1.65.1",
-    "@vitest/coverage-v8": "5.1.0",
+    "@vitest/coverage-v8": "5.1.1",
     "happy-dom": "21.0.4",
     "typescript": "6.0.3",
-    "vitest": "5.1.0"
+    "vitest": "5.1.1"
   },
   "engines": {
     "node": ">=22.23.4"
